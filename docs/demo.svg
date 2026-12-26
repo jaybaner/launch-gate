@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 744" width="760" height="744" role="img" aria-label="launch-gate giving the example support bot a NO-GO verdict">
+<rect width="760" height="744" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#484f58"/><circle cx="42" cy="20" r="6" fill="#484f58"/><circle cx="62" cy="20" r="6" fill="#484f58"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">
+<text x="22" y="58">$ launch-gate examples/support-bot</text>
+<text x="22" y="79">launch-gate  support-bot</text>
+<text x="22" y="100"></text>
+<text x="22" y="121" fill="#ff7b72" font-weight="bold">VERDICT: NO-GO</text>
+<text x="22" y="142">4 blocking, 5 to fix, 1 passed, 5 broken spec promises</text>
+<text x="22" y="163"></text>
+<text x="22" y="184"><tspan fill="#ff7b72" font-weight="bold">FAIL</tspan>  Evals exist</text>
+<text x="22" y="205" fill="#8b949e">        repo  No eval files or eval tools found</text>
+<text x="22" y="226"><tspan fill="#ff7b72" font-weight="bold">FAIL</tspan>  Untrusted text stays out of the system prompt</text>
+<text x="22" y="247" fill="#8b949e">        bot.py:12  `user_message` is pasted into the system prompt</text>
+<text x="22" y="268"><tspan fill="#ff7b72" font-weight="bold">FAIL</tspan>  Model output is never executed</text>
+<text x="22" y="289" fill="#8b949e">        bot.py:21  Model output reaches `subprocess.run`</text>
+<text x="22" y="310"><tspan fill="#7ee787" font-weight="bold">PASS</tspan>  No keys in the code</text>
+<text x="22" y="331"><tspan fill="#ff7b72" font-weight="bold">FAIL</tspan>  There is an off switch</text>
+<text x="22" y="352" fill="#8b949e">        repo  No feature flag or kill switch found</text>
+<text x="22" y="373"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  Prompts and replies are not logged raw</text>
+<text x="22" y="394" fill="#8b949e">        bot.py:13  `user_message` is written to the log</text>
+<text x="22" y="415"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  Every model call has an output limit</text>
+<text x="22" y="436" fill="#8b949e">        bot.py:14  Model call with no output limit</text>
+<text x="22" y="457"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  Slow model calls time out</text>
+<text x="22" y="478" fill="#8b949e">        bot.py  No timeout found on any model client or call</text>
+<text x="22" y="499"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  Model version is pinned</text>
+<text x="22" y="520" fill="#8b949e">        bot.py:15  `chatgpt-4o-latest` can change without notice</text>
+<text x="22" y="541"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  The spec says what good looks like</text>
+<text x="22" y="562" fill="#8b949e">        PRD.md  No cost limit, such as &quot;under $0.02 per chat&quot;</text>
+<text x="22" y="583"></text>
+<text x="22" y="604">SPEC vs CODE</text>
+<text x="22" y="625"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Evals  (PRD.md:5)</text>
+<text x="22" y="646"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Off switch  (PRD.md:6)</text>
+<text x="22" y="667"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Timeout  (PRD.md:8)</text>
+<text x="22" y="688"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  No personal data in logs  (PRD.md:7)</text>
+<text x="22" y="709"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Human handoff  (PRD.md:9)</text>
+</g>
+</svg>

@@ -4,15 +4,17 @@
 
 launch-gate reads your product spec and your code, then prints a one-page go or no-go scorecard. Every problem points to the file it came from, with a line number where there is one.
 
+**[Try it in your browser](https://jaybaner.github.io/launch-gate/)**. Nothing to install: paste a link to a public GitHub project, choose a folder, or paste your spec and code. Or run it yourself:
+
 ```
 uvx --from git+https://github.com/jaybaner/launch-gate launch-gate .
 ```
 
 ![launch-gate giving a made-up support bot a NO-GO verdict](docs/demo.svg)
 
-It runs on your machine, makes no model calls, sends nothing anywhere and has no dependencies.
+It makes no model calls, sends your code nowhere and has no dependencies. The web page runs this same Python file inside your browser.
 
-## Install
+## Install (optional)
 
 Run it once with [uv](https://docs.astral.sh/uv/), as above, or install it:
 
@@ -78,7 +80,7 @@ launch-gate [folder] [--spec FILE] [--format text|md|json] [--output FILE] [--st
 
 To accept a finding, put `launch-gate: ignore` in a comment on that line.
 
-## Try it
+## Examples
 
 [`examples/support-bot`](examples/support-bot) is a made-up bot that breaks all five promises in its own spec ([scorecard](examples/support-bot/SCORECARD.md)). [`examples/support-bot-fixed`](examples/support-bot-fixed) is the same bot, repaired.
 
@@ -94,6 +96,10 @@ To accept a finding, put `launch-gate: ignore` in a comment on that line.
 ## Other tools
 
 For a deeper security scan, look at [SecureAI-Scan](https://genai.owasp.org/solution/secureai-scan/). For a fuller release gate for AI agents, with regression checks and eval runs, look at [release-gate](https://pypi.org/project/release-gate/). launch-gate is the small one that starts from the product spec.
+
+## Also by me
+
+[prd-roast](https://jaybaner.github.io/ai-pm-tools/prd-roast/) grades your product spec. [better-or-lucky](https://jaybaner.github.io/ai-pm-tools/better-or-lucky/) says whether a new prompt really beat the old one. Both run in your browser.
 
 ## Contributing
 

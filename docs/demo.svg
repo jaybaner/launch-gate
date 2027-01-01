@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 744" width="760" height="744" role="img" aria-label="launch-gate giving the example support bot a NO-GO verdict">
-<rect width="760" height="744" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 828" width="760" height="828" role="img" aria-label="launch-gate giving the example support bot a NO-GO verdict">
+<rect width="760" height="828" rx="10" fill="#0d1117"/>
 <circle cx="22" cy="20" r="6" fill="#484f58"/><circle cx="42" cy="20" r="6" fill="#484f58"/><circle cx="62" cy="20" r="6" fill="#484f58"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">
 <text x="22" y="58">$ launch-gate examples/support-bot</text>
 <text x="22" y="79">launch-gate  support-bot</text>
 <text x="22" y="100"></text>
 <text x="22" y="121" fill="#ff7b72" font-weight="bold">VERDICT: NO-GO</text>
-<text x="22" y="142">4 blocking, 5 to fix, 1 passed, 5 broken spec promises</text>
+<text x="22" y="142">4 blocking, 6 to fix, 1 passed, 5 broken spec promises</text>
 <text x="22" y="163"></text>
 <text x="22" y="184"><tspan fill="#ff7b72" font-weight="bold">FAIL</tspan>  Evals exist</text>
 <text x="22" y="205" fill="#8b949e">        repo  No eval files or eval tools found</text>
@@ -25,14 +25,18 @@
 <text x="22" y="478" fill="#8b949e">        bot.py  No timeout found on any model client or call</text>
 <text x="22" y="499"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  Model version is pinned</text>
 <text x="22" y="520" fill="#8b949e">        bot.py:15  `chatgpt-4o-latest` can change without notice</text>
-<text x="22" y="541"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  The spec says what good looks like</text>
+<text x="22" y="541"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  The spec sets a quality bar and a cost limit</text>
 <text x="22" y="562" fill="#8b949e">        PRD.md  No cost limit, such as &quot;under $0.02 per chat&quot;</text>
-<text x="22" y="583"></text>
-<text x="22" y="604">SPEC vs CODE</text>
-<text x="22" y="625"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Evals  (PRD.md:5)</text>
-<text x="22" y="646"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Off switch  (PRD.md:6)</text>
-<text x="22" y="667"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Timeout  (PRD.md:8)</text>
-<text x="22" y="688"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  No personal data in logs  (PRD.md:7)</text>
-<text x="22" y="709"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Human handoff  (PRD.md:9)</text>
+<text x="22" y="583"><tspan fill="#e3b341" font-weight="bold">WARN</tspan>  The spec has a launch plan</text>
+<text x="22" y="604" fill="#8b949e">        PRD.md  Nothing on how people will hear about it, such as &quot;email every customer&quot;</text>
+<text x="22" y="625" fill="#8b949e">        PRD.md  Nothing that gets people to start, such as a demo or example questions</text>
+<text x="22" y="646" fill="#8b949e">        PRD.md  No success number, such as &quot;30% of customers use it within 8 weeks&quot;</text>
+<text x="22" y="667"></text>
+<text x="22" y="688">SPEC vs CODE</text>
+<text x="22" y="709"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Evals  (PRD.md:5)</text>
+<text x="22" y="730"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Off switch  (PRD.md:6)</text>
+<text x="22" y="751"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Timeout  (PRD.md:8)</text>
+<text x="22" y="772"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  No personal data in logs  (PRD.md:7)</text>
+<text x="22" y="793"><tspan fill="#ff7b72" font-weight="bold">BROKEN</tspan>  Human handoff  (PRD.md:9)</text>
 </g>
 </svg>

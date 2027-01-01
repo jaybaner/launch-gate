@@ -43,7 +43,7 @@ Write your spec in plain Markdown and name it `PRD.md` or `SPEC.md`. launch-gate
 | Not logging personal data | Prompts or messages written to logs |
 | Human handoff or escalation | Any handoff code |
 
-## The ten checks
+## The eleven checks
 
 | Check | If it fails |
 | --- | --- |
@@ -57,6 +57,7 @@ Write your spec in plain Markdown and name it `PRD.md` or `SPEC.md`. launch-gate
 | Slow model calls time out | Fix |
 | Model version is pinned | Fix |
 | The spec sets a quality bar and a cost limit | Fix |
+| The spec has a launch plan: how people hear about it, what gets them to start, and a success number | Fix |
 
 One blocking failure means **NO-GO**. Anything else to fix, or a broken promise, means **GO WITH FIXES**.
 
@@ -86,9 +87,10 @@ To accept a finding, put `launch-gate: ignore` in a comment on that line.
 
 ## What it cannot do
 
-- **A GO is not proof of safety.** It means these ten checks found nothing.
+- **A GO is not proof of safety.** It means these eleven checks found nothing.
 - It matches patterns, so it will miss things and sometimes raise false alarms.
-- It sees that evals and off switches exist, not whether they are any good.
+- It sees that evals, off switches and a launch plan exist, not whether they are any good.
+- It does not ask who pays or whether customers care. [prd-roast](https://jaybaner.github.io/ai-pm-tools/prd-roast/) does.
 - It follows data within one file, not across files.
 - Python gets the deepest checks. JavaScript and TypeScript get simpler ones.
 - It is strict about demos. Sample apps rarely have evals or an off switch, so expect a NO-GO.

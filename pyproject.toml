@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "launch-gate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Is this AI feature ready to ship? Compares your spec with your code and prints a go / no-go scorecard."
 readme = "README.md"
 requires-python = ">=3.9"

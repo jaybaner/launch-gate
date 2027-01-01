@@ -14,7 +14,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 PASS, WARN, FAIL, SKIP = "PASS", "WARN", "FAIL", "SKIP"
 GO, FIX, NO_GO, NOTHING = "GO", "GO WITH FIXES", "NO-GO", "NO AI CODE FOUND"
@@ -236,7 +236,7 @@ def js_block(text, start, limit=3000):
     return text[i:i + limit]
 
 
-# ---------------------------------------------------------------- the ten checks
+# ---------------------------------------------------------------- the eleven checks
 
 def check_evals(sources):
     c = Check("evals", "Evals exist", "Without evals you cannot tell whether a prompt or model change made things worse.",
@@ -442,7 +442,7 @@ COST = re.compile(r"(cost|budget|spend)[^\n]{0,80}?(?:[$€£]\s?\d|\d+(?:\.\d+)
 
 
 def check_spec(spec):
-    c = Check("spec", "The spec says what good looks like", "If nobody wrote down the bar, launch day turns into an argument.",
+    c = Check("spec", "The spec sets a quality bar and a cost limit", "If nobody wrote down the bar, launch day turns into an argument.",
               "Add a quality threshold and a cost limit, each with a number.")
     if not spec:
         c.findings.append(Finding("spec", "No spec found. Pass one with --spec", WARN))
@@ -451,6 +451,57 @@ def check_spec(spec):
         c.findings.append(Finding(spec.path, "No quality threshold, such as \"90% of evals pass\"", WARN))
     if not COST.search(spec.text):
         c.findings.append(Finding(spec.path, "No cost limit, such as \"under $0.02 per chat\"", WARN))
+    return c.settle()
+
+
+# ---------------------------------------------------------------- the launch plan
+
+UNDECIDED = re.compile(r"\b(?:tbd|tbc|todo|undecided|not (?:yet|decided|planned)|out of scope|later|phase 2|v2)\b|\b(?:we|there) (?:don't|do not|have no|have not|haven't|is no|are no)\b"
+                       r"|^(?:no|none)\b|:\s*(?:none|n/a|\?+)\s*$|\?\s*$", re.I)
+SKIP_HEAD = re.compile(r"non-?goals?|out of scope|not doing|later|open questions?|risks?\b|problem|background|pain points|market (?:opportunity|size|analysis)|competit", re.I)
+SPREAD = re.compile(r"\b(?:launch(?:es|ed|ing)?|roll(?:s|ed|ing)?[ -]?out|announc\w+|promot\w+|market(?:ing)?|channels?|gtm|go-to-market|distribution|acquisition|invit(?:e|es|ing)"
+                    r"|tell|e-?mail (?:all|our|every|each|the|existing|\d))\b", re.I)
+CHANNEL = re.compile(r"\b(?:e-?mails?|newsletters?|in-app|in-product|banners?|app store|play store|marketplaces?|sales|account managers?|customer success|partners?|resellers?|seo|ads|advert\w*"
+                     r"|social media|linkedin|instagram|tiktok|youtube|facebook|whatsapp|sms|webinars?|communit(?:y|ies)|forums?|referrals?|push notifications?|website|landing pages?|blog"
+                     r"|product hunt|slack|events?|conferences?|influencers?|release notes|home ?page|help cent(?:er|re))\b", re.I)
+TACTIC = re.compile(r"\b(?:onboarding (?:calls?|e-?mails?|sessions?|checklists?)|tutorials?|walk-?throughs?|demos?|training|webinars?|tooltips?|nudges?|reminders?|free trials?|trial|incentives?|discounts?|referrals?|champions?"
+                    r"|on by default|product tour|quick[ -]?start|getting started|(?:example|sample|suggested|starter) (?:questions?|prompts?|chats?)|office hours|follow[ -]?ups?)\b", re.I)
+USE = re.compile(r"\b(?:adopt\w*|activat\w*|active|usage|uptake|sign-?ups?|retention|retained|(?:wau|dau|mau)s?|opt(?:ed)?[ -]in|(?:use|uses|used|using|try|tries|tried) \w+"
+                 r"|(?:success|goal|target|outcome|kpi)s?(?: metrics?)?\s*:|success metrics?|reduc\w+|cut|increase|grow|raise|lower|fewer|solved|answered|resolved|revenue|churn)\b(?=.*\d)|\d.*\b(?:adopt\w*|active"
+                 r"|usage|sign-?ups?|retention|(?:use|uses|using|try) \w+|solved|answered|resolved|fewer|churn)\b", re.I)
+NOT_USE = re.compile(r"\b(?:evals?|accura\w*|precision|recall|pass(?:es)?|latency|seconds?|ms|tokens?|uptime|time[ -]?outs?)\b|[$€£]\s?\d[\d.,]* (?:per|a)\b", re.I)
+
+
+def plan_lines(text):
+    """Each line of the spec with its heading in front, leaving out non-goals, risks and anything undecided."""
+    heading, skip, out = "", None, []
+    for raw in text.splitlines():
+        l = re.sub(r"[*`]|\[[^\]]{3,}\](?!\()", "", raw).strip().lstrip("> ")
+        h = re.match(r"(#+)\s+(.*)", l)
+        if h:
+            heading, depth = re.sub(r"^(?:(?:step|phase|part|section) )?\d+(?:\.\d+)*[.):]?\s+", "", h.group(2), flags=re.I), len(h.group(1))
+            if skip is None or depth <= skip:
+                skip = depth if SKIP_HEAD.search(heading) else None
+        elif l and skip is None:
+            l = re.sub(r"^(?:[-+•]|\d+[.)])\s+", "", l)
+            if not UNDECIDED.search(l):
+                out.append(f"{heading}: {l}")
+    return out
+
+
+def check_plan(spec):
+    c = Check("launch-plan", "The spec has a launch plan", "Code that is ready and a launch that is ready are two things. This one is about people using it.",
+              "Say how people will hear about it, what gets them to start, and the number that means it worked.")
+    if not spec:
+        c.findings.append(Finding("spec", "No spec found, so there is no launch plan to check", WARN))
+        return c.settle()
+    lines = plan_lines(spec.text)
+    if not any(SPREAD.search(l) and CHANNEL.search(l) for l in lines):
+        c.findings.append(Finding(spec.path, "Nothing on how people will hear about it, such as \"email every customer\"", WARN))
+    if not any(TACTIC.search(l) for l in lines):
+        c.findings.append(Finding(spec.path, "Nothing that gets people to start, such as a demo or example questions", WARN))
+    if not any(USE.search(l) and not NOT_USE.search(l) for l in lines):
+        c.findings.append(Finding(spec.path, "No success number, such as \"30% of customers use it within 8 weeks\"", WARN))
     return c.settle()
 
 
@@ -519,7 +570,7 @@ def audit(root, spec_path=None):
         return result
     checks = [
         check_evals(sources), check_injection(live), check_output(live), check_secrets(sources), check_switch(live),
-        check_logging(live), check_cap(live), check_timeout(live), check_model(live), check_spec(spec),
+        check_logging(live), check_cap(live), check_timeout(live), check_model(live), check_spec(spec), check_plan(spec),
     ]
     promises = compare_spec(spec, checks, live)
     if any(c.status == FAIL for c in checks):
@@ -532,7 +583,7 @@ def audit(root, spec_path=None):
     return result
 
 
-DISCLAIMER = "Static checks only. A GO means these checks found nothing, not that the feature is safe."
+DISCLAIMER = "Static checks only. A GO means these checks found nothing, not that the feature is safe or that people will want it."
 
 
 def summary(r):

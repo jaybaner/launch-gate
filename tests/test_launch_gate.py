@@ -94,6 +94,31 @@ class Checks(unittest.TestCase):
         r, _ = run({"a.py": PY, "PRD.md": "- Kill switch is out of scope for now\n"})
         self.assertEqual(r["promises"], [])
 
+    def plan(self, spec):
+        """What the launch plan lacks: h = how people hear, s = what gets them to start, n = a success number."""
+        found = run({"a.py": PY, "PRD.md": spec})[1]["launch-plan"].findings
+        return "".join(k for k, w in (("h", "hear"), ("s", "start,"), ("n", "success")) if any(w in f.what for f in found))
+
+    def test_launch_plan(self):
+        for want, spec in [
+            ("", "- Launch: email all customers\n- Free trial for 14 days\n- 30% of customers use it within 8 weeks"),
+            ("hsn", "- Quality: 90% of evals pass before launch.\n- Cost: under $0.02 per chat.\n- Requests time out after 15 seconds."),
+            ("hsn", "## Launch plan\nTBD\n## Success metrics\nTBD"),
+            ("hsn", "## Non-goals\n- Email launch to all users\n- Free trial\n- Target: 500 sign-ups"),
+            ("hsn", "Answers customer questions by email. Does anyone use it?"),
+            ("hsn", "## Success metrics\n- [30% of users adopt it]\n## GTM\n- [email, in-app banner]"),
+            ("sn", "## Go-to-market\n- In-app banner and a LinkedIn post"),
+            ("hs", "- 60% of SmartLink customers using reordering within six months"),
+            ("hs", "## Success metrics\n- 20% fewer tickets by June"),
+            ("hs", "- Success: cut reply time from 4 minutes to 2"),
+            ("hsn", "## Pain points\n- Complex onboarding, and 40% of users drop off"),
+            ("hsn", "### Step 3: Metrics\n> 4. Track adoption and retention"),
+            ("hn", "- New users get a product tour"),
+            ("hsn", "We have no launch email or trial planned. We don't have a target of 500 sign-ups."),
+        ]:
+            self.assertEqual(self.plan(spec), want, spec)
+        self.assertEqual(run({"a.py": PY})[1]["launch-plan"].status, lg.WARN)
+
     def test_twilio_messages_create_is_not_a_model_call(self):
         r, _ = run({"a.py": "import twilio\nc.messages.create(to='x', body='y')\n"})
         self.assertEqual(r["verdict"], lg.NOTHING)

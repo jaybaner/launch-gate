@@ -24,7 +24,10 @@ Give a go or no-go decision on an AI feature, with evidence for every point.
    - Do tools or agents have more access than the feature needs?
    - Does retrieved text (documents, web pages, tickets) reach the system prompt?
    - Does the code keep each promise in the spec, including ones the tool did not list?
-5. Reply with one page: the verdict, the blocking problems with `file:line`, broken spec promises, then fixes in order.
+   - Would the launch plan reach the people the spec is for, and could it plausibly hit the success number?
+   - Is there any evidence that customers want this? If not, say so, even when the code is a GO.
+5. Reply with one page: the verdict, the blocking problems with `file:line`, broken spec promises, gaps in the launch plan,
+   then fixes in order.
 
 Rules:
 
